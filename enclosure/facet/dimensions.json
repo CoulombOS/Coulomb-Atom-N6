@@ -4,6 +4,9 @@
     "width": 64,
     "depth": 43,
     "height": 16.0,
+    "indicator_x": -8.428,
+    "indicator_y": -0.015,
+    "indicator_radius": 0.95,
     "fan_x": 8.0,
     "frame": 30.0,
     "pitch": 25.0,
@@ -64,13 +67,14 @@
     "fan_pitch": 25.0,
     "rear_slots": 9,
     "microphone": [
-      17.1,
-      -4.1
+      17.12,
+      -4.12
     ],
     "status_led": [
-      -22.63,
-      9.72
+      -8.428,
+      -0.015
     ],
+    "indicator_ref": "U17",
     "battery_axis_x": -16.86
   },
   "geometry": {
@@ -84,8 +88,8 @@
       ]
     },
     "face": {
-      "volume": 5396.538,
-      "area": 7532.999,
+      "volume": 5399.155,
+      "area": 7533.942,
       "size": [
         64.0,
         43.0,
@@ -93,8 +97,8 @@
       ]
     },
     "lid": {
-      "volume": 8865.54,
-      "area": 11219.355,
+      "volume": 8868.324,
+      "area": 11219.5,
       "size": [
         64.0,
         43.0,

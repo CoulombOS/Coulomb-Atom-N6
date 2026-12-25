@@ -3,7 +3,7 @@
   <img src="images/atom-n6-signature.svg" width="232" alt="Atom N6 by Coulomb">
 </picture></p>
 <p align="center"><strong>Embedded vision and on-device inference</strong><br>Designed by Coulomb</p>
-<p align="center"><a href="docs/Atom-N6-Datasheet.pdf">Datasheet · Rev 14</a> · <a href="docs/Atom-N6-Schematics.pdf">Schematics</a> · <a href="enclosure/">Enclosure</a> · <a href="LICENSE">CERN-OHL-S-2.0</a></p>
+<p align="center"><a href="docs/Atom-N6-Datasheet.pdf">Datasheet · Rev 14</a> · <a href="docs/Atom-N6-Schematics.pdf">Schematics</a> · <a href="enclosure/facet/">Facet 3010</a> · <a href="https://studio.coulomb.cc/">Studio</a> · <a href="LICENSE">CERN-OHL-S-2.0</a></p>
 
 <p align="center"><img src="images/atom-n6-hero.png" alt="Black Atom N6 board showing the processor, camera connector and USB-C port" width="680"></p>
 
@@ -11,9 +11,11 @@
 
 Atom N6 is a 57 × 35 mm development board built around the STM32N657. It connects a two-lane CSI-2 camera to an Arm Cortex-M55 processor and Neural-ART accelerator. A parallel RGB port drives a display, while the onboard microphone and motion sensors support audio and movement projects.
 
-**Coulomb Team** · **Datasheet Rev 14** · **Six schematic sheets**
+[Coulomb](https://coulomb.cc/) · [Documentation](https://docs.coulomb.cc/) · [Community](https://community.coulomb.cc/)
 
 **Prototype status** · Fit and inspect U2 before applying power. The first assembly stage fits 185 parts. The completed board has 186. The renders show the completed board with an illustrative black finish. The prototype specifies green solder mask.
+
+This repository contains the schematic project, hardware guides, IMU header and enclosure. The PCB layout, fabrication outputs and factory placement files are outside this public release.
 
 Start with the [engineering index](docs/Atom-N6-Schematics.pdf). Follow the section codes to trace a circuit, or use the J5 table to map an expansion contact to its STM32N6 ball.
 
@@ -26,6 +28,7 @@ Start with the [engineering index](docs/Atom-N6-Schematics.pdf). Follow the sect
 | Task | Files and datasheet pages |
 | --- | --- |
 | Connect a camera or LCD | [Hardware datasheet](docs/Atom-N6-Datasheet.pdf) · pinouts on pp. 14–15, panel and camera selection on pp. 49–51 |
+| Print the case | [Facet 3010 assembly guide](enclosure/facet/) · [Tray](enclosure/facet/tray.step), [carrier](enclosure/facet/face.step) and [lid](enclosure/facet/lid.step) |
 | Design a case | [Mechanical drawings and connector clearances](docs/Atom-N6-Datasheet.pdf#page=47) · pp. 47–48 |
 | Read the sensors | [Arduino IMU driver and integration notes](firmware/arduino/) · pp. 18 and 52–53 |
 | Bring up a board | [Six schematic sheets](docs/Atom-N6-Schematics.pdf) · SWD, USB and power on pp. 17 and 54 |
@@ -54,10 +57,11 @@ With the component side up and USB-C on the left, both flex cables enter from th
 
 ## Power and memory bring-up
 
-- **USB and battery.** U21 controls the USB input ramp. U24 monitors VIN and U25 gates the auxiliary rails. Check USB startup, battery handoff and rail decay at light load. Use a protected single cell and charge it externally. Check CN2 polarity with a meter before mating the cable. Pin 1 is VBAT and pin 2 is ground.
+- **USB and battery.** Start with a current-limited 5 V bench supply. U21 controls the USB input ramp. U24 monitors VIN and U25 gates the auxiliary rails. Check USB startup, battery handoff and rail decay at light load. Use a protected single cell and charge it externally. Check CN2 polarity with a meter before mating the cable. Pin 1 is VBAT and pin 2 is ground.
 - **Population.** Leave U7, C50, U14, LED1, R21 and R23 empty. Installing U7 would connect two regulator outputs. U28 supplies VDDA1V8 at a nominal 1.830 V. Measure it at both memories during startup and sustained transfers.
 - **Shared pins.** XSPI1 selects U3 on PN1. XSPI2 selects U4 on PN12. Both use XSPIM port 2 for clock and IO0–3. U4 also uses IO4–7 and RWDS. Enable arbitration and verify that the chip selects never overlap.
 - **First tests.** Bring up SWD from internal SRAM. Check single-line NOR boot separately from 40 MHz quad reads. Test RAM at 100 MHz with octal xSPI DDR commands. HyperBus framing is incompatible. Verify readback across both devices under camera and LCD load. These speeds are validation targets.
+- **Display.** Keep the panel disconnected during first power-up. Verify the F1 protection path, R37 current setting and J2 pin polarity before connecting the backlight.
 
 See the [ISSI flash datasheet](https://www.issi.com/WW/pdf/25LP-WP256D_128D.pdf), [Infineon RAM specifications](https://www.infineon.com/part/S80KS2563GABHA020) and [STM32N6 boot ROM guide](https://www.st.com/resource/en/user_manual/um3234-how-to-proceed-with-boot-rom-on-stm32n6-mcus-stmicroelectronics.pdf).
 
@@ -79,9 +83,9 @@ Facet 3010 keeps the fan inside a flat graphite lid. The red carrier directs air
 | :---: | :---: |
 | ![Port view](enclosure/facet/renders/ports.png) | [![Exploded case view](enclosure/facet/renders/exploded.png)](enclosure/facet/) |
 
-**[Print and assembly guide](enclosure/facet/)** · [Face](enclosure/facet/face.step) · [Tray](enclosure/facet/tray.step) · [Lid](enclosure/facet/lid.step) · [Fit checks](enclosure/facet/fit.json)
+**[Print and assembly guide](enclosure/facet/)** · [Assembly STEP](enclosure/facet/assembly.step) · [Fit checks](enclosure/facet/fit.json)
 
-The guide and gallery show the D32 fit study. Recheck CN2, U28, USB-C, both flex exits and the buttons against the current assembly before printing. [Earlier cases](enclosure/#earlier-cases)
+The viewing window lines up with the U17 RGB indicator. One bar marks RESET and two mark USER. The [fit model](enclosure/facet/envelopes.csv) represents the completed 186-part assembly. Check the battery plug, both flex cables and button travel on the first print.
 
 ## Read the schematics
 
@@ -96,7 +100,7 @@ Browse the [six-page circuit reference](docs/Atom-N6-Schematics.pdf) or open the
 | [04](docs/Atom-N6-Schematics.pdf#page=5) | Sensors and controls | Microphone, IMU, magnetometer, buttons and RGB LED |
 | [05](docs/Atom-N6-Schematics.pdf#page=6) | UART and expansion | J5 signals and MCU ball assignments |
 
-All 238 nets and 852 pin connections match the prototype schematic. KiCad reports zero electrical errors and 172 footprint link warnings because this schematic project omits the layout libraries. Camera and USB signal quality, supply sequencing and thermal margins still need bench testing.
+KiCad 10.0.5 confirmed that all 238 nets and 852 pin connections match the Rev 14 prototype schematic. The public project reports zero electrical errors and 172 footprint link warnings because it omits the layout libraries. Camera and USB signal quality, supply sequencing and thermal margins still need bench testing.
 
 ## Programming and sensors
 

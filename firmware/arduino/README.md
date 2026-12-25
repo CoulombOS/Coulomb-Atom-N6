@@ -1,6 +1,10 @@
 # Atom N6 onboard IMU
 
-The installed core still uses the original library and namespace names. Use this header with the Helios Arduino core and its sensor-bus Wire implementation. Replace the installed HeliosBoard library’s src/HeliosMotion.h with this version for the Atom N6 prototype documented in [revision 14](../../docs/Atom-N6-Datasheet.pdf). Include HeliosMotion.h in the sketch, construct a Helios::MotionSensor and check begin() before calling read(sample).
+Use [HeliosMotion.h](HeliosMotion.h) with the Helios Arduino core and its sensor-bus Wire implementation. The library and namespace retain their original names for compatibility. This header targets the [Atom N6 Rev 14 sensor circuit](../../docs/Atom-N6-Datasheet.pdf#page=18).
+
+1. Back up the installed HeliosBoard library’s `src/HeliosMotion.h` and put this header in its place.
+2. Include `HeliosMotion.h` in the sketch and construct a `Helios::MotionSensor`.
+3. Call `begin()` once and check the result. Read into a `Helios::MotionSample` and use the sample only when `read(sample)` returns true. Acceleration is in g and angular velocity in degrees per second.
 
 Check SWD and power first. Qualify the ISSI quad NOR loader and Infineon octal RAM setup separately before running from external memory.
 

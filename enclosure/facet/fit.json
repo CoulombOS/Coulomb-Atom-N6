@@ -1,6 +1,8 @@
 {
-  "revision": "D32",
-  "boxes": 211,
+  "revision": "Atom N6 prototype / datasheet Rev 14",
+  "boxes": 186,
+  "top": 96,
+  "bottom": 90,
   "parts": 14,
   "port_gauges": [
     [
@@ -132,7 +134,7 @@
     ],
     [
       "bondline",
-      "U4",
+      "U3",
       1.535
     ],
     [
@@ -142,18 +144,18 @@
     ],
     [
       "case-bolt-0",
-      "R46",
-      5.005
+      "C60",
+      5.9693
     ],
     [
       "case-nut-0",
-      "C119",
-      15.9451
+      "USBC1",
+      16.3036
     ],
     [
       "case-bolt-1",
-      "CN2",
-      4.3652
+      "D4",
+      3.4848
     ],
     [
       "case-nut-1",
@@ -181,6 +183,20 @@
       15.3068
     ]
   ],
+  "indicator": "U17",
+  "verified_sight_diameter_mm": 1.6,
+  "sight_to_fan_mm": 0.628,
+  "housing_to_aperture_xy_mm": 0.478,
   "exception": "Intended U2 bond excluded from gap ranking",
-  "method": "Nominal axis-aligned component envelopes and KiCad stepped and rounded profile, nominal 1.6 mm. Static gauges only. No tolerance or swept bends."
+  "method": "Nominal KiCad mesh bounding boxes and stepped PCB profile at 1.6 mm. Static gauges only. No tolerance stack, dynamic cable bends or optical performance test.",
+  "sha256": {
+    "envelopes.csv": "0e827acdd487c4951acdb0b1c6d784f86eaccbf0e014e3d1b99e91b15600ff15",
+    "facet.py": "d3ece703f3d8d8c4ae80c52b2ed09e6d28a4069caa25763c0bb0fa306c7e7a10",
+    "verify.py": "0d5afd8853a40eb82877f0abb4b34f82af2a0f666047f229a0b403311d9c99ff",
+    "dimensions.json": "c4f0bac5b2c25780fd0c220fd5517e9732891ae6afadc1c7f31b79afb120d071",
+    "tray.step": "f3679ebef1e9e803559b50ac464710c659c282c96ecd41dbcd247bbc2371f1c6",
+    "face.step": "094e03462c021cd573e3157cb6009fe6c7bbbc46e6db78fd4c310292117acfcf",
+    "lid.step": "bb086c4c65c1104ab8b1a8c2b1daa480e4c9f9e5617295d767cd287115685346",
+    "assembly.step": "5b810db13f412f402e8891485dab18983e9d5c6761bf44567aa2ab3f773d301b"
+  }
 }

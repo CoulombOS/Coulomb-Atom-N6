@@ -10,6 +10,10 @@ class ModelParameters:
     width:float=64
     depth:float=43
     height:float=16.0
+    # U17 is the populated RGB indicator. Origin is the mounting rectangle centre.
+    indicator_x:float=-8.428
+    indicator_y:float=-.015
+    indicator_radius:float=.95
     fan_x:float=8.0
     frame:float=30.
     pitch:float=25.
@@ -36,7 +40,7 @@ holes=[(x,y) for x in [-25.975,25.975] for y in [-15.575,15.575]]
 def feature_manifest(p):
     return dict(hole_centres=holes,switch_centres=[[-8.78,8.22],[-8.78,-8.22]],
                 camera_width=16.3,lcd_main_width=26.5,fan_center=[p.fan_x,0], fan_pitch=p.pitch, rear_slots=9,
-                microphone=[17.1,-4.1],status_led=[-22.63,9.72],battery_axis_x=-16.86)
+                microphone=[17.12,-4.12],status_led=[p.indicator_x,p.indicator_y],indicator_ref='U17',battery_axis_x=-16.86)
 def box(x,y,w,h,z,Z,r=0):
     v=cq.Workplane('XY',origin=(x,y,z)).box(w,h,Z-z,centered=(True,True,False))
     return (v.edges('|Z').fillet(r) if r else v).val()
@@ -58,7 +62,7 @@ def shell(p=ModelParameters()):
     # Right-hand edge is open between the service windows.
     for x,y,w,h,r in [(29.25,-5.1,7.6,16.3,.48)]:
         l=l.cut(box(x,y,w,h,4,t+2,r))
-    l=l.cut(box(32,1,7,25.8,4,b+.01)).cut(disk(-22.63,9.72,1.20,b-1,t+1))
+    l=l.cut(box(32,1,7,25.8,4,b+.01)).cut(disk(p.indicator_x,p.indicator_y,p.indicator_radius,b-1,t+1))
     a=a.cut(box(30,-.1,20.2,26.5,-1,s+1,.52))
     # Debug and accessory access, then a graduated grille below the processor.
     a=a.cut(box(-17,13.2,11,7,-1,f+1,1.25)).cut(box(5.9,-9.9,13,6,-1,f+1,1.25))
@@ -106,7 +110,7 @@ def build_model(p=ModelParameters()):
     x=p.fan_x;t=p.height;z=t+p.fan_h;top=p.lid_top;ceiling=top-2.
     cap=hull(p,0,t,top).faces('>Z').edges().chamfer(1.25).faces('<Z').edges().chamfer(.24).val().cut(hull(p,p.wall,t-1,ceiling).val())
     cap=cap.cut(box(15,-20.5,4.9,4,t-1,t+2.5,.45))
-    cap=cap.cut(mark(ceiling-.2,top+.5,.31)).cut(disk(-22.63,9.72,1.16,ceiling-.3,top+.3))
+    cap=cap.cut(mark(ceiling-.2,top+.5,.31)).cut(disk(p.indicator_x,p.indicator_y,p.indicator_radius,ceiling-.3,top+.3))
     # Annular skirt keeps the intake separate from return air. Flush slanted grille.
     cap=cap.fuse(disk(x,0,14.82,z+.24,ceiling+.02).cut(disk(x,0,13.52,z,ceiling+.1)))
     for i in range(-3,4):
