@@ -89,7 +89,7 @@ The viewing window lines up with the U17 RGB indicator. One bar marks RESET and 
 
 ## Read the schematics
 
-Browse the [six-page circuit reference](docs/Atom-N6-Schematics.pdf) or open the [Atom N6 project](hardware/Atom%20N6.kicad_pro) in KiCad. Keep the symbol libraries and page template alongside the sheets.
+Browse the [six-page circuit reference](docs/Atom-N6-Schematics.pdf) or open the [Atom N6 project](hardware/Atom%20N6.kicad_pro) in KiCad. Keep the symbol libraries and page template alongside the sheets. The [schematic reference table](NOTICE.md#schematic-references) maps each design citation to its original page.
 
 | Sheet | Circuit | Start here |
 | :--- | :--- | :--- |

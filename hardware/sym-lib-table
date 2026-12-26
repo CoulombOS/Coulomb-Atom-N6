@@ -1,7 +1,7 @@
 (sym_lib_table
 	(version 7)
-	(lib (name "Neuro_N6_Rev_C") (type "KiCad") (uri "${KIPRJMOD}/libraries/Neuro_N6_Rev_C.kicad_sym") (options "") (descr "PDF-guided original Rev C symbols"))
+	(lib (name "AtomN6") (type "KiCad") (uri "${KIPRJMOD}/libraries/AtomN6.kicad_sym") (options "") (descr "Atom N6 controller, memory, power and peripheral symbols"))
 	(lib (name "PCB_Interfaces") (type "KiCad") (uri "${KIPRJMOD}/libraries/PCB_Interfaces.kicad_sym") (options "") (descr "Documented PCB interface additions"))
- (lib (name "Helios_Backlight")(type "KiCad")(uri "${KIPRJMOD}/libraries/Helios_Backlight.kicad_sym")(options "")(descr ""))
+ (lib (name "AtomBacklight")(type "KiCad")(uri "${KIPRJMOD}/libraries/AtomBacklight.kicad_sym")(options "")(descr "Atom N6 LCD backlight symbols"))
  (lib (name "AtomPower")(type "KiCad")(uri "${KIPRJMOD}/libraries/AtomPower.kicad_sym")(options "")(descr "Atom N6 power"))
 )
